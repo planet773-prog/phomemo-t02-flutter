@@ -15,6 +15,12 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// Neu: Kotlin-Werkzeug für den Bluetooth-Baustein einschalten
+subprojects {
+    if (project.name == "universal_ble") {
+        project.pluginManager.apply("org.jetbrains.kotlin.android")
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }
