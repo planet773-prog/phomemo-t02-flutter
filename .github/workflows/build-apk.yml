@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: write
@@ -44,16 +45,14 @@ jobs:
           path: T02-Studio.apk
           retention-days: 30
 
-      - name: Publish APK as GitHub release
-        if: github.ref == 'refs/heads/main'
+      - name: Publish release (nur bei Versions-Tag, z. B. v0.2.1)
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # One rolling release, replaced on every build of main.
-          gh release delete apk --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
-          gh release create apk T02-Studio.apk \
+          cp T02-Studio.apk "T02-Studio-${GITHUB_REF_NAME}.apk"
+          gh release create "$GITHUB_REF_NAME" "T02-Studio-${GITHUB_REF_NAME}.apk" \
             --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "T02 Studio APK" \
-            --notes "Automatischer Build von main (${GITHUB_SHA::7}). Debug-signiert, zum Sideloaden." \
+            --title "$GITHUB_REF_NAME" \
+            --notes "T02 Studio ${GITHUB_REF_NAME}. Debug-signiert, zum Sideloaden: APK aufs Handy kopieren und installieren." \
             --latest
