@@ -51,8 +51,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp T02-Studio.apk "T02-Studio-${GITHUB_REF_NAME}.apk"
-          gh release create "$GITHUB_REF_NAME" "T02-Studio-${GITHUB_REF_NAME}.apk" \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "$GITHUB_REF_NAME" \
-            --notes "T02 Studio ${GITHUB_REF_NAME}. Debug-signiert, zum Sideloaden: APK aufs Handy kopieren und installieren." \
-            --latest
+          # Release existiert schon (auf GitHub von Hand angelegt)? Dann nur die APK anhängen.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "T02-Studio-${GITHUB_REF_NAME}.apk" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "T02-Studio-${GITHUB_REF_NAME}.apk" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$GITHUB_REF_NAME" \
+              --notes "T02 Studio ${GITHUB_REF_NAME}. Debug-signiert, zum Sideloaden: APK aufs Handy kopieren und installieren." \
+              --latest
+          fi
