@@ -1,5 +1,7 @@
 # Phomemo T02 for Flutter
 
+**Download:** Die fertige APK (T02 Studio) liegt unter **[Releases](../../releases)**. Ein neues Release entsteht bei einem Versions-Tag (z. B. `v0.2.1`).
+
 [![CI](https://github.com/kchromik/phomemo-t02-flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/kchromik/phomemo-t02-flutter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
